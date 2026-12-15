@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import './index.css';
 import { Accueil } from './pages/Accueil';
-
+import { RootLayout } from './layouts/RootLayout';
 // Un seul QueryClient pour toute l'application : c'est lui qui garde le cache des données serveur.
 const queryClient = new QueryClient();
 
@@ -19,8 +19,15 @@ createRoot(racine).render(
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <Routes>
-          {/* Ajoutez vos routes ici : /salles/:id, /connexion, /demande/:salleId, /mes-demandes, /tableau-de-bord */}
-          <Route path="/" element={<Accueil />} />
+          <Route element={<RootLayout />}>
+            <Route path="/" element={<Accueil />} />
+            <Route path="/salles/:id" element={<h1>Fiche salle</h1>} />
+            <Route path="/connexion" element={<h1>Connexion</h1>} />
+            <Route path="/demande/:salleId" element={<h1>Demande de réservation</h1>} />
+            <Route path="/mes-demandes" element={<h1>Mes demandes</h1>} />
+            <Route path="/tableau-de-bord" element={<h1>Tableau de bord</h1>} />
+            <Route path="*" element={<h1>Page introuvable</h1>} />
+          </Route>
         </Routes>
       </BrowserRouter>
       <ReactQueryDevtools initialIsOpen={false} />
