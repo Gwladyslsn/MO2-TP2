@@ -7,7 +7,9 @@ import './index.css';
 import { Accueil } from './pages/Accueil';
 import { RootLayout } from './layouts/RootLayout';
 import { FicheSalle } from './pages/FicheSalle';
-
+import { AuthProvider } from './auth/AuthProvider';
+import { RouteProtegee } from './auth/RouteProtegee';
+import { Connexion } from './pages/Connexion';
 // Un seul QueryClient pour toute l'application : c'est lui qui garde le cache des données serveur.
 const queryClient = new QueryClient();
 
@@ -19,19 +21,32 @@ if (racine === null) {
 createRoot(racine).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <Routes>
-          <Route element={<RootLayout />}>
-            <Route path="/" element={<Accueil />} />
-            <Route path="/salles/:id" element={<FicheSalle />} />
-            <Route path="/connexion" element={<h1>Connexion</h1>} />
-            <Route path="/demande/:salleId" element={<h1>Demande de réservation</h1>} />
-            <Route path="/mes-demandes" element={<h1>Mes demandes</h1>} />
-            <Route path="/tableau-de-bord" element={<h1>Tableau de bord</h1>} />
-            <Route path="*" element={<h1>Page introuvable</h1>} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+      <AuthProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route element={<RootLayout />}>
+              {/* Routes publiques */}
+              <Route path="/" element={<Accueil />} />
+              <Route path="/salles/:id" element={<FicheSalle />} />
+              <Route path="/connexion" element={<Connexion />} />
+
+              {/* Routes réservées aux associations */}
+              <Route element={<RouteProtegee roleRequis="ASSOCIATION" />}>
+                <Route path="/demande/:salleId" element={<h1>Demande de réservation</h1>} />
+                <Route path="/mes-demandes" element={<h1>Mes demandes</h1>} />
+              </Route>
+
+              {/* Routes réservées aux agents */}
+              <Route element={<RouteProtegee roleRequis="AGENT" />}>
+                <Route path="/tableau-de-bord" element={<h1>Tableau de bord</h1>} />
+              </Route>
+
+              {/* Page introuvable */}
+              <Route path="*" element={<h1>Page introuvable</h1>} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </AuthProvider>
       <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
   </StrictMode>,
