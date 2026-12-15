@@ -3,7 +3,7 @@ import { useAuth } from '../auth/useAuth';
 import { useSalle } from '../hooks/useSalle';
 import { messageErreurReservation, useReserver } from '../hooks/useReserver';
 import { ErreurApi } from '../api/http';
-//import './FicheLivre.css';
+import './FicheSalle.css';
 
 // Fiche d'une salle : l'id vient de l'URL (/salles/:id), les données du cache Query
 export function FicheSalle() {
@@ -17,7 +17,7 @@ export function FicheSalle() {
 
   function surReserver() {
     // Après l'emprunt, on emmène l'utilisateur voir sa liste : navigation programmatique
-    reservation.mutate(salleId, { onSuccess: () => void navigate('/mes-reservations') });
+    reservation.mutate(salleId, { onSuccess: () => void navigate('/mes-demandes') });
   }
 
   // Garde : /salles/abc donne NaN, inutile d'appeler l'API (elle répondrait 400)
@@ -65,10 +65,10 @@ export function FicheSalle() {
               onClick={surReserver}
             >
               {reservation.isPending
-                ? 'Emprunt en cours…'
+                ? 'Réservation en cours…'
                 : indisponible
                   ? 'Indisponible'
-                  : 'Emprunter'}
+                  : 'Réserver'}
             </button>
           ) : (
             <Link
@@ -76,17 +76,9 @@ export function FicheSalle() {
               to="/connexion"
               state={{ from: location.pathname }}
             >
-              Se connecter pour emprunter
+              Se connecter pour réserver
             </Link>
           )}
-          <button
-            type="button"
-            className="bouton bouton--secondaire"
-            disabled={indisponible}
-            //onClick={() => panier.ajouter(salle)}
-          >
-            Ajouter au panier
-          </button>
         </div>
       </div>
     </article>
