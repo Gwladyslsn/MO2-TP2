@@ -4,13 +4,7 @@ import { useSalle } from '../hooks/useSalle';
 import { messageErreurReservation, useReserver } from '../hooks/useReserver';
 import { ErreurApi } from '../api/http';
 import './FicheLivre.css';
-import { useParams } from 'react-router';
 
-export function FicheSalle() {
-  const { id } = useParams();
-
-  return <h1>Fiche de la salle {id}</h1>;
-}
 // Fiche d'une salle : l'id vient de l'URL (/salles/:id), les données du cache Query
 export function FicheSalle() {
   const { id } = useParams();
