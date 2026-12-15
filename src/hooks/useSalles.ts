@@ -7,7 +7,7 @@ export function useSalles(filtres: FiltresSalles) {
     return useQuery({
         queryKey: ['salles', filtres],
         // taille 50 (le maximum de l'API) : les 24 livres tiennent sur une page, pas de pagination ici
-        queryFn: ({ signal }) => listerSalles({ ...filtres, capacite: 50 }, signal),
+        queryFn: ({ signal }) => listerSalles({ ...filtres, capacite: undefined }, signal),
         // Pendant qu'une nouvelle recherche charge, on garde la liste précédente à l'écran
         placeholderData: keepPreviousData,
     });

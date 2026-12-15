@@ -1,21 +1,21 @@
-.filtres-quartier {
+.filtres-equipement {
     margin: 0;
     padding: 0;
     border: 0;
 }
 
-.filtres-quartier legend {
+.filtres-equipement legend {
     padding: 0;
     margin-bottom: 6px;
 }
 
-.filtres-quartier_liste {
+.filtres-equipement__liste {
     display: flex;
     flex-wrap: wrap;
     gap: var(--espace-8);
 }
 
-.filtres-quartier__bouton {
+.filtres-equipement__bouton {
     min-height: 44px;
     padding: 0 var(--espace-12);
     color: var(--couleur-primaire);
@@ -26,14 +26,14 @@
 }
 
 /* Le bouton enfoncé (aria-pressed) est le filtre actif : l'état se lit dans le DOM */
-.filtres-quartier__bouton[aria-pressed='true'] {
+.filtres-equipement__bouton[aria-pressed='true'] {
     color: #fff;
     background: var(--couleur-primaire);
     border-color: var(--couleur-primaire);
 }
 
 @media (min-width: 1024px) {
-    .filtres-genre {
+    .filtres-equipement {
         flex: 1 1 320px;
     }
 }

@@ -10,6 +10,7 @@ import { FicheSalle } from './pages/FicheSalle';
 import { AuthProvider } from './auth/AuthProvider';
 import { RouteProtegee } from './auth/RouteProtegee';
 import { Connexion } from './pages/Connexion';
+import { Catalogue } from './pages/Catalogue';
 // Un seul QueryClient pour toute l'application : c'est lui qui garde le cache des données serveur.
 const queryClient = new QueryClient();
 
@@ -29,6 +30,7 @@ createRoot(racine).render(
               <Route path="/" element={<Accueil />} />
               <Route path="/salles/:id" element={<FicheSalle />} />
               <Route path="/connexion" element={<Connexion />} />
+              <Route path="/catalogue" element={<Catalogue />} />
 
               {/* Routes réservées aux associations */}
               <Route element={<RouteProtegee roleRequis="ASSOCIATION" />}>
