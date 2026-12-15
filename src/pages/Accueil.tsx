@@ -17,7 +17,7 @@ export function Accueil() {
       <button type="button" onClick={() => setSearchParams({ capacite: '50' })}>
         Capacité 50
       </button>
-      
+
       <button type="button" onClick={() => navigate('/salles/75')}>
         Voir la salle 75
       </button>
