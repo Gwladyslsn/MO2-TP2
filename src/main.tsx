@@ -20,8 +20,13 @@ createRoot(racine).render(
       <BrowserRouter>
         <Routes>
           <Route element={<RootLayout />}>
-            {/* Ajoutez vos routes ici : /salles/:id, /connexion, /demande/:salleId, /mes-demandes, /tableau-de-bord */}
             <Route path="/" element={<Accueil />} />
+            <Route path="/salles/:id" element={<h1>Fiche salle</h1>} />
+            <Route path="/connexion" element={<h1>Connexion</h1>} />
+            <Route path="/demande/:salleId" element={<h1>Demande de réservation</h1>} />
+            <Route path="/mes-demandes" element={<h1>Mes demandes</h1>} />
+            <Route path="/tableau-de-bord" element={<h1>Tableau de bord</h1>} />
+            <Route path="*" element={<h1>Page introuvable</h1>} />
           </Route>
         </Routes>
       </BrowserRouter>
