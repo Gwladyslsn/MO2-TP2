@@ -5,6 +5,7 @@ import { MemoryRouter, Route, Routes } from 'react-router';
 import { RouteProtegee } from '../auth/RouteProtegee';
 import { AuthContext, type ContexteAuth } from '../auth/AuthContext';
 
+// Connecté en mode anonyme
 const authAnonyme: ContexteAuth = {
   statut: 'anonyme',
   utilisateur: null,
@@ -14,6 +15,23 @@ const authAnonyme: ContexteAuth = {
   deconnecter: vi.fn(),
 };
 
+// Connecté en mode Association
+const authAssociation: ContexteAuth = {
+  ...authAnonyme,
+  statut: 'connecte',
+  utilisateur: {
+    id: 1,
+    nom: 'Association Test',
+    email: 'association@test.fr',
+    role: 'ASSOCIATION',
+    commune: 'Montvert',
+  },
+  jeton: 'jeton-test',
+};
+
+// Connecté en mode Agent
+
+// Fonction permettant de se connecté avec différents roles
 function rendre(auth: ContexteAuth = authAnonyme) {
   render(
     <AuthContext value={auth}>
@@ -30,10 +48,18 @@ function rendre(auth: ContexteAuth = authAnonyme) {
   );
 }
 
+// Déclaration de l'attente du test en anonyme
 describe('RouteProtegee', () => {
   it('redirige un utilisateur anonyme vers la connexion', () => {
     rendre();
 
     expect(screen.getByRole('heading', { name: 'Connexion' })).toBeInTheDocument();
+  });
+
+  // Déclaration de l'attente du test en association
+  it('autorise une association à consulter ses demandes', () => {
+    rendre(authAssociation);
+
+    expect(screen.getByRole('heading', { name: 'Mes demandes' })).toBeInTheDocument();
   });
 });
