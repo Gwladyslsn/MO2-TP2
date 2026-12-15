@@ -1,5 +1,7 @@
 export type Role = 'ASSOCIATION' | 'AGENT';
 
+export type StatutReservation = 'EN_ATTENTE' | 'VALIDEE' | 'REFUSEE' | 'ANNULEE';
+
 export type Utilisateur = {
   id: number;
   nom: string;
@@ -32,9 +34,18 @@ export type Salle = {
   tarifHoraire: number;
   surface: number;
   description: string;
+  disponibles: number;
 };
 
-export type PageSalles = {
+// Filtres acceptés par GET /livres (tous facultatifs)
+export type FiltresSalles = {
+  q?: string;
+  disponible?: boolean;
+  page?: number;
+  capacite?: number;
+};
+
+export type Page<Salle> = {
   contenu: Salle[];
   page: number;
   taille: number;
