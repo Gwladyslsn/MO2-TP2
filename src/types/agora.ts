@@ -1,4 +1,3 @@
-
 export type Role = 'ASSOCIATION' | 'AGENT';
 
 export type Utilisateur = {
@@ -17,12 +16,12 @@ export type Identifiants = {
 export type Quartier = {
   id: number;
   nom: string;
-}
+};
 
 export type Equipement = {
   code: string;
   libelle: string;
-}
+};
 
 export type Salle = {
   id: number;
@@ -41,14 +40,14 @@ export type PageSalles = {
   taille: number;
   totalElements: number;
   totalPages: number;
-}
+};
 
 export type Creneau = {
   date: string;
   heureDebut: string;
   heureFin: string;
   statut: string;
-}
+};
 
 export type Reservation = {
   id: number;
@@ -67,14 +66,14 @@ export type Reservation = {
   creeLe: string;
   traiteLe: string | null;
   montant: number;
-}
+};
 
 export type TableauDeBord = {
   enAttente: number;
   valideesCeMois: number;
   delaiMoyenHeures: number;
   tauxOccupationParSalle: Array<object>;
-}
+};
 
 // Les deux types ci-dessous sont utilisés par src/api/http.ts (erreurs au format RFC 9457).
 export type ErreurChamp = {

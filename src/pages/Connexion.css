@@ -1,0 +1,18 @@
+.connexion {
+  max-width: 480px;
+}
+
+.connexion__formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-16);
+  padding: var(--espace-24);
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-carte);
+  box-shadow: var(--ombre-carte);
+}
+
+.connexion__formulaire > .bouton {
+  align-self: flex-start;
+}

@@ -2,13 +2,13 @@
 const CLE = 'mediatheque.jeton';
 
 export function lireJeton(): string | null {
-    return sessionStorage.getItem(CLE);
+  return sessionStorage.getItem(CLE);
 }
 
 export function enregistrerJeton(jeton: string): void {
-    sessionStorage.setItem(CLE, jeton);
+  sessionStorage.setItem(CLE, jeton);
 }
 
 export function effacerJeton(): void {
-    sessionStorage.removeItem(CLE);
+  sessionStorage.removeItem(CLE);
 }
