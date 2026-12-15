@@ -5,6 +5,18 @@
 
 export type Role = 'ASSOCIATION' | 'AGENT';
 
+export type Utilisateur = {
+  id: number;
+  nom: string;
+  email: string;
+  role: Role;
+};
+
+export type Identifiants = {
+  email: string;
+  motDePasse: string;
+};
+
 // Les deux types ci-dessous sont utilisés par src/api/http.ts (erreurs au format RFC 9457).
 export type ErreurChamp = {
   champ: string;
@@ -19,4 +31,9 @@ export type ProblemDetails = {
   instance?: string;
   /** Présent sur les 400 de validation : une entrée par champ invalide */
   errors?: ErreurChamp[];
+};
+
+export type Connexion = {
+  token: string;
+  utilisateur: Utilisateur;
 };
