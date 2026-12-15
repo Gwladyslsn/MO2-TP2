@@ -3,7 +3,7 @@ import { useAuth } from '../auth/useAuth';
 import { useSalle } from '../hooks/useSalle';
 import { messageErreurReservation, useReserver } from '../hooks/useReserver';
 import { ErreurApi } from '../api/http';
-import './FicheLivre.css';
+import './FicheSalle.css';
 
 // Fiche d'une salle : l'id vient de l'URL (/salles/:id), les données du cache Query
 export function FicheSalle() {

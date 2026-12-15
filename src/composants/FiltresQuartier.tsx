@@ -1,5 +1,5 @@
 import type { Quartier } from '../types/agora';
-import './FiltresGenre.css';
+import './FiltresQuartier.css';
 
 type Props = {
   quartiers: Quartier[];
