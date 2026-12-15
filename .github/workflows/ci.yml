@@ -1,0 +1,23 @@
+# Intégration continue : lint, typage, format, tests et build à chaque push et pull request.
+# Il suffit de pousser le projet sur GitHub pour que ce workflow s'exécute (onglet « Actions »).
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run format:check
+      - run: npm test
+      - run: npm run build
