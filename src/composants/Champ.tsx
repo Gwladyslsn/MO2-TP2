@@ -1,5 +1,5 @@
 import type { ChangeEvent } from 'react';
-import './Champ.css';
+//import './Champ.css';
 
 type Props = {
   id: string;
