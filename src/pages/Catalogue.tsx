@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Section } from '../composants/Section';
 import type { Salle } from '../types/agora';
 import { Recherche } from '../composants/Recherche';
-//import { ListeSalles } from '../composants/ListeSalles';
+import { ListeSalles } from '../composants/ListeSalles';
 //import { Panier } from '../composants/Panier';
 import { useSalles } from '../hooks/useSalles';
 import { FiltresEquipement } from '../composants/FiltresEquipement';
@@ -55,9 +55,9 @@ export function Catalogue() {
       {data && (
         <>
           <p className="page__compteur">
-            {nombreResultats} {nombreResultats > 1 ? 'livres' : 'livre'}
+            {nombreResultats} {nombreResultats > 1 ? 'salles' : 'salle'}
           </p>
-          {/* <ListeSalles salles={salles} onEmprunter={panier.ajouter} /> */}
+          {<ListeSalles salles={salles} />}
         </>
       )}
     </>

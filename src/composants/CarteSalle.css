@@ -1,28 +1,28 @@
 .carte-salle {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    background: var(--couleur-surface);
-    border: 1px solid var(--couleur-bordure);
-    border-radius: var(--rayon-carte);
-    box-shadow: var(--ombre-carte);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--couleur-surface);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon-carte);
+  box-shadow: var(--ombre-carte);
 }
 
 /* Couverture : un aplat de couleur à défaut d'image, avec le titre en bas */
 .carte-salle__couverture {
-    display: flex;
-    align-items: flex-end;
-    min-height: 160px;
-    padding: var(--espace-16);
-    color: #fff;
-    /* Voile sombre par-dessus la couleur fournie par l'API : texte blanc lisible (AA) quelle que soit la couleur */
-    background-image: linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 55%));
+  display: flex;
+  align-items: flex-end;
+  min-height: 160px;
+  padding: var(--espace-16);
+  color: #fff;
+  /* Voile sombre par-dessus la couleur fournie par l'API : texte blanc lisible (AA) quelle que soit la couleur */
+  background-image: linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 55%));
 }
 
 .carte-salle__couverture-titre {
-    font-size: 1.125rem;
-    font-weight: 700;
-    line-height: 1.3;
-    padding-top: var(--espace-8);
-    border-top: 3px solid var(--couleur-accent);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  padding-top: var(--espace-8);
+  border-top: 3px solid var(--couleur-accent);
 }
