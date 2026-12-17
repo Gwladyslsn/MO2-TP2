@@ -49,7 +49,7 @@ export type Page<Salle> = {
   contenu: Salle[];
   page: number;
   taille: number;
-  totalElements: number;
+  total: number;
   totalPages: number;
 };
 
