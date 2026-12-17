@@ -57,7 +57,7 @@ export function Catalogue() {
           <p className="page__compteur">
             {nombreResultats} {nombreResultats > 1 ? 'salles' : 'salle'}
           </p>
-          {<ListeSalles salles={salles} />}
+          {<ListeSalles salles={salles} equipements={equipements} />}
         </>
       )}
     </>

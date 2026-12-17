@@ -26,3 +26,11 @@
   padding-top: var(--espace-8);
   border-top: 3px solid var(--couleur-accent);
 }
+
+.carte-salle__equipements {
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+}
